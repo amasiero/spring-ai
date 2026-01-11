@@ -195,6 +195,23 @@ only able to assist with IT support tasks within your defined scope.
 }
 ```
 
+### ChatOptions
+
+ChatOptions allow you to customize the behavior of the chat model during the request/call.
+
+#### Key chat options:
+| Option            | Description                                                   |
+|-------------------|---------------------------------------------------------------|
+| model             | Specifies the model to use for generating responses.          |
+| frequencyPenalty  | Reduces repetition. Higher = less repetition.                 |
+| temperature       | Controls creativity. 0 = focused, 1 = random.                 |
+| topP              | Controls randomness (nucleus sampling)                        |
+| presencePenalty   | Increases likelihood of new topics. Higher = more new topics. |
+| stopSequences     | Sequences that will stop generation when encountered.         |
+| maxTokens         | Maximum tokens to generate in the response.                   |
+| topK              | Limits token selection to top K choices.                      |
+
+
 > ⚠️ **Note**
 > You can check the pricing 💲details of the model you are using from OpenAI [here](https://platform.openai.com/docs/pricing).
 > This way you can select a better model that fits your budget.
