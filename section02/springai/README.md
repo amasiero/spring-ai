@@ -194,3 +194,8 @@ only able to assist with IT support tasks within your defined scope.
   }
 }
 ```
+
+> ⚠️ **Note**
+> You can check the pricing 💲details of the model you are using from OpenAI [here](https://platform.openai.com/docs/pricing).
+> This way you can select a better model that fits your budget.
+
