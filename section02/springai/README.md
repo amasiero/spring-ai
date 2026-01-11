@@ -59,3 +59,34 @@ Rest assured, we are committed to ensuring you regain access to your account pro
 
 Best regards,
 ```
+
+### Request example of prompt stuffing
+
+This is an example CURL request to send a message using prompt stuffing to answer a specific context of HR for a company.
+
+See `systemPromptTemplate.st`.
+
+```bash
+curl --get \
+  --data-urlencode "message=I used 5 leaves in this year. How many will be forwarded to the next year?" \
+  http://localhost:8080/api/prompt-stuffing
+```
+
+### Example of Response
+
+```text
+Since you have used 5 of your 18 paid leave days this year, you have 13 days remaining. 
+You can carry over up to 8 unused leave days to the next year. 
+Therefore, you will be able to forward 8 leave days to the next year.
+```
+
+> ⚠️ **Disclaimer**  
+> This prompt stuffing technique should be used only for context content over 200 lines.
+> More than 200 lines can lead to some issues.
+
+For example, the model [GPT-5.2](https://platform.openai.com/docs/models/gpt-5.2) has a context window of 400,000 tokens.
+
+To understand better the tokens you can try to use the [tokenizer tool](https://platform.openai.com/tokenizer) from OpenAI.
+![Example of tokens from the prompt stuffing](../../assets/images/tokens-example.png)
+
+Since you are billed by token, you should understand that the numbers of input tokens and output tokens will increase your billing in the end.
