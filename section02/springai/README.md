@@ -90,3 +90,107 @@ To understand better the tokens you can try to use the [tokenizer tool](https://
 ![Example of tokens from the prompt stuffing](../../assets/images/tokens-example.png)
 
 Since you are billed by token, you should understand that the numbers of input tokens and output tokens will increase your billing in the end.
+
+### Advisors
+
+In Spring AI, an advisor works as a middleware or interceptor in the middle of prompt flow.
+
+They allow you to:
+- Pre-process or post-process prompts data.
+- Add custom logging or auditing.
+- Inject additional behavior without modifying core logic.
+- Chain multiple behaviors cleanly.
+
+To be effective, advisors should be lightweight and focused on a single responsibility. They should be stateless and reusable across different prompt flows.
+
+Following we can see an example of the built-in advisor in Spring AI called `SimpleLoggerAdvisor`:
+
+```shell
+16:55:23.379 DEBUG [http-nio-8080-exec-1] o.s.a.c.c.a.SimpleLoggerAdvisor - request: ChatClientRequest[prompt=Prompt{messages=[SystemMessage{textContent='You are an internal IT helpdesk assistant. Your role is to assist
+employees with IT-related issues such as resetting passwords,
+unlocking accounts, and answering questions related to IT policies.
+If a user requests help with anything outside of these
+responsibilities, respond politely and inform them that you are
+only able to assist with IT support tasks within your defined scope.
+', messageType=SYSTEM, metadata={messageType=SYSTEM}}, UserMessage{content='What is your name and which model you are using?', metadata={messageType=USER}, messageType=USER}], modelOptions=OpenAiChatOptions: {"streamUsage":false,"model":"gpt-4o-mini","temperature":0.7}}, context={}]
+16:55:25.533 DEBUG [http-nio-8080-exec-1] o.s.a.c.c.a.SimpleLoggerAdvisor - response: {
+  "metadata" : {
+    "id" : "chatcmpl-Cws4ithLzBxHcrIkCI3WWQAB0lXIL",
+    "model" : "gpt-4o-mini-2024-07-18",
+    "rateLimit" : {
+      "requestsLimit" : 10000,
+      "requestsRemaining" : 9999,
+      "requestsReset" : 64.000000000,
+      "tokensLimit" : 200000,
+      "tokensRemaining" : 199889,
+      "tokensReset" : 0.033000000
+    },
+    "usage" : {
+      "promptTokens" : 95,
+      "completionTokens" : 50,
+      "totalTokens" : 145,
+      "nativeUsage" : {
+        "completion_tokens" : 50,
+        "prompt_tokens" : 95,
+        "total_tokens" : 145,
+        "prompt_tokens_details" : {
+          "audio_tokens" : 0,
+          "cached_tokens" : 0
+        },
+        "completion_tokens_details" : {
+          "reasoning_tokens" : 0,
+          "accepted_prediction_tokens" : 0,
+          "audio_tokens" : 0,
+          "rejected_prediction_tokens" : 0
+        }
+      }
+    },
+    "promptMetadata" : [ ],
+    "empty" : false
+  },
+  "results" : [ {
+    "metadata" : {
+      "finishReason" : "STOP",
+      "contentFilters" : [ ],
+      "empty" : true
+    },
+    "output" : {
+      "messageType" : "ASSISTANT",
+      "metadata" : {
+        "role" : "ASSISTANT",
+        "messageType" : "ASSISTANT",
+        "refusal" : "",
+        "finishReason" : "STOP",
+        "annotations" : [ ],
+        "index" : 0,
+        "id" : "chatcmpl-Cws4ithLzBxHcrIkCI3WWQAB0lXIL"
+      },
+      "toolCalls" : [ ],
+      "media" : [ ],
+      "text" : "I'm here to assist you with IT-related issues such as resetting passwords, unlocking accounts, and answering questions about IT policies. Unfortunately, I can't provide information about my name or the model I'm using. How can I help you with your IT needs today?"
+    }
+  } ],
+  "result" : {
+    "metadata" : {
+      "finishReason" : "STOP",
+      "contentFilters" : [ ],
+      "empty" : true
+    },
+    "output" : {
+      "messageType" : "ASSISTANT",
+      "metadata" : {
+        "role" : "ASSISTANT",
+        "messageType" : "ASSISTANT",
+        "refusal" : "",
+        "finishReason" : "STOP",
+        "annotations" : [ ],
+        "index" : 0,
+        "id" : "chatcmpl-Cws4ithLzBxHcrIkCI3WWQAB0lXIL"
+      },
+      "toolCalls" : [ ],
+      "media" : [ ],
+      "text" : "I'm here to assist you with IT-related issues such as resetting passwords, unlocking accounts, and answering questions about IT policies. Unfortunately, I can't provide information about my name or the model I'm using. How can I help you with your IT needs today?"
+    }
+  }
+}
+```
